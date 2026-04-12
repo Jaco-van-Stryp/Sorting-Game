@@ -14,7 +14,7 @@ export class Square implements OnInit {
   startingNumber = 2;
   totalMoves = 0;
   roundMoves = 0;
-  secondsRemaining = signal(10);
+  secondsRemaining = signal(300);
   intervalId: any;
 
   ngOnInit() {
@@ -24,6 +24,12 @@ export class Square implements OnInit {
 
   gameOver() {
     alert('Game Over!\nScore = ' + this.scoreCounter + '\nTotal Moves = ' + this.totalMoves);
+    this.scoreCounter = 0;
+    this.roundMoves = 0;
+    this.startingNumber = 2;
+    this.secondsRemaining.set(300);
+    this.populateListOfHeights(this.startingNumber);
+    this.startTimer();
   }
 
   startTimer() {
@@ -109,4 +115,4 @@ export class Square implements OnInit {
   }
 }
 
-type soundType = 'move' | 'win' | 'start';
+type soundType = 'move' | 'win' | 'start' | 'game-over';
