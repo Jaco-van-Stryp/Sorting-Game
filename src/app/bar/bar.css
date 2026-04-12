@@ -1,0 +1,11 @@
+:host {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar-block {
+  background-color: rgb(0, 238, 127);
+  border-color: white;
+  border: solid 3px;
+}

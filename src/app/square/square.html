@@ -1,0 +1,16 @@
+<div
+  class="square"
+  cdkDropList
+  cdkDropListOrientation="horizontal"
+  (cdkDropListDropped)="drop($event)"
+>
+  @for (height of listOfHeights; track height) {
+    <app-bar [height]="height" cdkDrag />
+  }
+</div>
+<div class="mt-5">
+  <h1 class="text-7xl">Rounds Completed: {{ scoreCounter }}</h1>
+  <h1 class="text-7xl">Round Moves: {{ roundMoves }}</h1>
+  <h1 class="text-7xl">Total Moves: {{ totalMoves }}</h1>
+  <h1 class="text-7xl">Time Remaining: {{ formattedTime() }}</h1>
+</div>
